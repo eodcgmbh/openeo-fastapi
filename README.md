@@ -1,10 +1,15 @@
 # OpenEO FastAPI
-![PyPI - Status](https://img.shields.io/pypi/status/openeo-fastapi)
-![PyPI](https://img.shields.io/pypi/v/openeo-fastapi)
-![PyPI - Python Version](https://img.shields.io/pypi/pyversions/openeo-fastapi)
 
+[![PyPI - Status](https://img.shields.io/pypi/status/openeo-fastapi)](https://pypi.org/project/openeo-fastapi/)
+[![PyPI](https://img.shields.io/pypi/v/openeo-fastapi?cacheSeconds=3600)](https://pypi.org/project/openeo-fastapi/)
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/openeo-fastapi)](https://pypi.org/project/openeo-fastapi/)
+[![GitHub release](https://img.shields.io/github/v/release/eodcgmbh/openeo-fastapi?cacheSeconds=3600)](https://github.com/eodcgmbh/openeo-fastapi/releases/latest)
 
 A FastAPI implementation of the OpenEO Api specification.
+
+## Release
+
+The latest release is published to [PyPI](https://pypi.org/project/openeo-fastapi/) and documented on [GitHub Releases](https://github.com/eodcgmbh/openeo-fastapi/releases/latest).
 
 ## Install
 
