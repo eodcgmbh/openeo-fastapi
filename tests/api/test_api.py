@@ -95,6 +95,16 @@ def test_oidc_scopes_from_env(monkeypatch):
     assert configured.OIDC_SCOPES == ["openid", "email", "offline_access"]
 
 
+def test_stac_collections_whitelist_from_env(monkeypatch):
+    """Test the whitelist is parsed from a comma-separated environment variable."""
+
+    monkeypatch.setenv("STAC_COLLECTIONS_WHITELIST", "Sentinel-2A, Sentinel-1")
+
+    configured = AppSettings()
+
+    assert configured.STAC_COLLECTIONS_WHITELIST == ["Sentinel-2A", "Sentinel-1"]
+
+
 def test_oidc_scopes_require_openid():
     """Test OIDC_SCOPES refuses a list without the mandatory openid scope."""
 

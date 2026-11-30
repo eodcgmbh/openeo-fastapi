@@ -1,6 +1,6 @@
 """Defining the settings to be used at the application layer of the API."""
 
-from typing import Annotated, Any, Optional
+from typing import Annotated, Optional
 
 from pydantic import HttpUrl, field_validator
 from pydantic_settings import BaseSettings, NoDecode
@@ -103,8 +103,8 @@ class AppSettings(BaseSettings):
         """Ensure the OIDC_POLICIES are split and formatted correctly."""
 
         if isinstance(v, str):
-            # We shouldn't have a string here. But in some cases where the settings where taken from code and not an env variable
-            # the config function parse_env_var will not execute. Reclean the value here if that is the case.
+            # The value can still be a string when settings are built in code
+            # rather than read from the environment.
             v = [str(x) for x in v.split("&&") if x != ""]
 
         if not v:
@@ -123,19 +123,3 @@ class AppSettings(BaseSettings):
 
             cleaned_policies.append(no_spaces)
         return cleaned_policies
-
-    # TODO[pydantic]: We couldn't refactor this class, please create the `model_config` manually.
-    # Check https://docs.pydantic.dev/dev-v2/migration/#changes-to-config for more information.
-    class Config:
-        """Pydantic model class config."""
-
-        @classmethod
-        def parse_env_var(cls, field_name: str, raw_val: str) -> Any:
-            """Parse any variables and handle and csv lists into python list type."""
-            if field_name == "STAC_COLLECTIONS_WHITELIST":
-                return [str(x) for x in raw_val.split(",")]
-            elif field_name == "OIDC_SCOPES":
-                return [str(x).strip() for x in raw_val.split(",") if x.strip()]
-            elif field_name == "OIDC_POLICIES":
-                return [str(x) for x in raw_val.split("&&") if x != ""]
-            return cls.json_loads(raw_val)
